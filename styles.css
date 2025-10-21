@@ -1,0 +1,840 @@
+/* ================================== استيراد الخطوط (FONT-FACE) ================================== */
+
+/* *تنبيه: يجب أن يكون ملف الخط BurbankBigRegular-Black.woff/ttf موجوداً* */
+@font-face {
+    font-family: 'BurbankBigRegular-Black';
+    src: url('BurbankBigRegular-Black.woff') format('woff'),
+         url('BurbankBigRegular-Black.ttf') format('truetype');
+    font-weight: 900;
+    font-style: normal;
+}
+
+/* ================================== المتغيرات والتنسيقات العامة ================================== */
+
+/* تعريف المتغيرات المطلوبة في الجذر */
+:root {
+    --body-font-font-family: Arial, sans-serif; /* استخدمت Arial كبديل لخط نظامي */
+    --body-font-font-style: normal;
+    --body-font-font-weight: 400; /* الوزن المطلوب للنص العادي */
+    --body-font-line-height: 1.6;
+    --body-font-letter-spacing: 0;
+}
+
+body {
+    margin: 0;
+    background-color: white; 
+    /* تطبيق المتغيرات المطلوبة على جسم الصفحة */
+    font-family: var(--body-font-font-family);
+    font-style: var(--body-font-font-style);
+    font-weight: var(--body-font-font-weight); 
+    line-height: var(--body-font-line-height);
+    letter-spacing: var(--body-font-letter-spacing);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ================================== 1. شريط التنقل (NAVBAR) ================================== */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 40px;
+    background-color: white;
+    border-bottom: 2px solid black;
+    position: relative;
+    z-index: 10;
+}
+
+/* --- الشعار --- */
+.logo-container { padding: 5px; }
+.logo {
+    width: 60px; height: 60px; background-color: rgb(255, 255, 255);
+    position: relative; overflow: hidden; color: rgb(27, 0, 180);
+    font-size: 30px; font-weight: bold; display: flex;
+    justify-content: center; align-items: center;
+}
+.g1, .g2 { transform: skewX(-15deg); }
+.g1 { margin-right: -10px; }
+.g2 { margin-left: -10px; }
+
+/* --- الروابط وأيقونات السوشيال --- */
+.nav-links-and-socials {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 5px;
+}
+.nav-links {
+    display: flex; gap: 30px;
+}
+.nav-links a {
+    text-decoration: none;
+    color: black;
+    /* الحفاظ على الخط السميك للروابط لتمييزها عن النص العادي */
+    font-weight: 700; 
+    padding-bottom: 5px;
+    transition: color 0.3s;
+}
+.nav-links a.active-link {
+    border-bottom: 3px solid black;
+}
+.social-icons {
+    display: flex; gap: 15px; margin-left: 10px; 
+}
+.social-icons a {
+    color: black; font-size: 18px; text-decoration: none; transition: color 0.3s;
+}
+
+/* --- زر الاتصال --- */
+.contact-btn {
+    background-color: #87ceeb; 
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+/* ================================== 2. القسم الرئيسي (HERO SECTION) ================================== */
+
+.hero-section {
+    display: flex;
+    flex-direction: row; /* Text (Left) then Video (Right) */
+    align-items: flex-start; 
+    justify-content: space-between;
+    padding: 80px 100px; 
+    gap: 50px;
+}
+
+/* --- محتوى النص --- */
+.text-content {
+    flex: 1; 
+    max-width: 45%; 
+    text-align: left;
+}
+
+/* العنوان الرئيسي (الضخم) - تطبيق خط Burbank */
+.main-heading {
+    font-family: 'BurbankBigRegular-Black', Impact, sans-serif !important; 
+    font-size: 60px; 
+    font-weight: 900; 
+    color: black;
+    line-height: 0.95; 
+    margin-bottom: 50px; 
+}
+
+/* الخط الأصفر تحت الكلمة "influential" */
+.partial-underline {
+    text-decoration: underline;
+    text-decoration-color: #ffc300; 
+    text-decoration-thickness: 10px; 
+    text-underline-offset: -10px; 
+    text-decoration-skip-ink: none; 
+}
+
+/* تنسيق الفقرات النصية (التي بجانب الفيديو) */
+.description {
+    font-size: 19px;
+    /* لا تحتاج لتكرار المتغيرات هنا طالما تم تطبيقها على body */
+    /* ولكن يمكن تحديد الحجم هنا لضمان الثبات */
+    line-height: 1.5; 
+    color: #333;
+    margin-bottom: 25px;
+    text-align: left;
+}
+
+/* "Good Gamers" مع خلفية صفراء */
+.highlight-yellow-block {
+    color: black;
+    font-weight: bold;
+    background-color: #ffc300; 
+    padding: 2px 7px; 
+    margin-right: 5px;
+}
+
+/* "Together" باللون الأزرق */
+.highlight-blue-text {
+    color: #007bff; 
+    font-weight: bold;
+    margin-right: 5px;
+}
+
+/* --- محتوى الفيديو --- */
+.video-content {
+    flex: 1;
+    max-width: 50%; 
+    position: relative;
+    border-radius: 15px;
+    overflow: hidden; 
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); 
+    background-color: #f0f0f0; 
+    padding: 10px; 
+}
+
+/* جعل الـ iframe مستجيباً */
+.responsive-video {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    display: block;
+    border: none;
+    border-radius: 10px; 
+}
+
+/* ================================== 3. قسم الإحصائيات (STATS SECTION) ================================== */
+
+/* مثال على clip-path معقدة لمحاولة محاكاة التموجات (تجربة) */
+.stats-section {
+    background-color: #87ceeb;
+    position: relative;
+    padding: 100px 40px 150px 40px; 
+    
+    /* هذا الكود هو محاولة لتقليد الشكل المتموج بنقاط كثيرة */
+    clip-path: polygon(
+        0 0, 100% 0, 100% 85%, 
+        90% 90%, 
+        80% 85%, 
+        70% 90%, 
+        60% 85%, 
+        50% 90%, 
+        40% 85%, 
+        30% 90%, 
+        20% 85%, 
+        10% 90%, 
+        0 100%
+    );
+}
+
+.stats-container {
+    max-width: 1200px; /* تحديد عرض المحتوى ليبقى في المنتصف */
+    margin: 0 auto;
+    text-align: center;
+}
+
+/* العنوان الرئيسي للإحصائيات */
+.stats-heading {
+    font-family: 'BurbankBigRegular-Black', Impact, sans-serif !important; 
+    font-size: 55px; 
+    font-weight: 900; 
+    color: black;
+    margin-bottom: 70px;
+    text-align: left; /* المحاذاة لليسار كما في الصورة */
+}
+
+/* شبكة الإحصائيات (لتوزيع الأرقام) */
+.stats-grid {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-start; 
+    gap: 30px;
+}
+
+.stat-item {
+    text-align: center;
+    flex-basis: 30%; /* لتوزيع العناصر تقريباً بالتساوي */
+}
+
+/* تنسيق الرقم الكبير */
+.stat-number {
+    font-family: 'BurbankBigRegular-Black', Impact, sans-serif !important; 
+    font-size: 80px; 
+    font-weight: 900; 
+    line-height: 1;
+    margin: 0;
+}
+
+/* تنسيق وحدة القياس (+M, +B) باللون الأصفر */
+.stat-unit-yellow {
+    color: #ffc300; /* نفس لون التمييز الأصفر */
+    font-size: 60px; /* أصغر قليلاً من الرقم الرئيسي */
+    margin-left: -5px; /* تقريب الوحدة من الرقم */
+}
+
+/* تنسيق شريط التسمية الأصفر في الأسفل */
+.stat-label-yellow {
+    background-color: #ffc300; /* نفس لون التمييز الأصفر */
+    color: black;
+    font-weight: 700; 
+    padding: 10px 20px;
+    margin-top: 15px;
+    font-size: 18px;
+    border-radius: 5px;
+    display: inline-block; /* ليأخذ عرض المحتوى فقط */
+    min-width: 180px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2); /* إضافة ظل خفيف */
+}
+
+/* ================================== 4. قسم الألعاب (GAMES SECTION) ================================== */
+
+.games-section {
+    background-color: white; /* خلفية بيضاء لتمييزها عن القسم الأزرق السابق */
+    padding: 80px 40px;
+    text-align: center;
+}
+
+.games-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* عنوان القسم بنفس خط Burbank السميك */
+.games-heading {
+    font-family: 'BurbankBigRegular-Black', Impact, sans-serif !important; 
+    font-size: 55px; 
+    font-weight: 900; 
+    color: black;
+    margin-bottom: 20px;
+}
+
+.games-description {
+    font-size: 18px;
+    color: #555;
+    margin-bottom: 50px;
+}
+
+/* نظام الشبكة لعرض 4 بطاقات ألعاب */
+.games-grid {
+    display: grid;
+    /* 4 أعمدة على الشاشات الكبيرة، وتصبح عمود واحد على الشاشات الصغيرة (استجابة) */
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+    gap: 30px;
+    margin-bottom: 50px;
+}
+
+.game-card {
+    background-color: #f7f7f7;
+    border-radius: 10px;
+    overflow: hidden;
+    /* ظل خفيف ليعطي عمق للبطاقة */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); 
+    transition: transform 0.3s, box-shadow 0.3s;
+    text-align: left;
+}
+
+/* تأثير عند المرور بالماوس */
+.game-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.game-img {
+    width: 100%;
+    height: 180px; 
+    object-fit: cover; /* لضمان تغطية الصورة للمساحة دون تشوه */
+    display: block;
+    /* خط فاصل أصفر تحت الصورة لتمييزها */
+    border-bottom: 5px solid #ffc300; 
+}
+
+/* عنوان اللعبة داخل البطاقة بخط Burbank */
+.game-title {
+    font-family: 'BurbankBigRegular-Black', Impact, sans-serif !important; 
+    font-size: 24px;
+    color: black;
+    margin: 15px 15px 15px 15px;
+    text-align: center;
+}
+
+/* تنسيق زر "مشاهدة جميع الألعاب" */
+.view-more-btn {
+    background-color: black; 
+    color: white;
+    /* حدود صفراء لتمييز الزر */
+    border: 3px solid #ffc300; 
+    padding: 12px 35px;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 50px; /* شكل بيضاوي */
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
+    text-transform: uppercase;
+}
+
+.view-more-btn:hover {
+    background-color: #ffc300; 
+    color: black;
+    border-color: black;
+}
+
+/* ================================== 5. قسم الألعاب المتحرك (CAROUSEL GAMES SECTION) - تصميم متناسق ================================== */
+
+.carousel-games-section {
+    /* خلفية رمادية فاتحة جداً لتمييز القسم بلمسة خفيفة عن الأقسام البيضاء النقية */
+    background-color: #f7f7f7;
+    padding: 80px 40px;
+    text-align: center;
+    position: relative;
+    color: black;
+}
+
+/* عنوان القسم */
+.carousel-heading {
+    font-family: 'BurbankBigRegular-Black', Impact, sans-serif !important; 
+    font-size: 50px; 
+    font-weight: 900; 
+    color: black; 
+    margin-bottom: 60px;
+}
+
+/* حاوية الشريط المتحرك */
+.game-slider-wrapper {
+    display: flex;
+    justify-content: center;
+    gap: 30px; 
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* بطاقة اللعبة الواحدة */
+.carousel-game-item {
+    flex: 0 0 auto;
+    width: 30%; 
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    background-color: white; /* خلفية البطاقة بيضاء */
+    border-radius: 15px;
+    padding-bottom: 25px;
+    /* ظل واضح وأنيق ليعطي البطاقة عمقاً (Shadow Effect) */
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1); 
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+/* تأثير عند المرور بالماوس */
+.carousel-game-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+}
+
+/* إطار الصورة */
+.game-image-box {
+    width: 100%;
+    aspect-ratio: 16 / 9; 
+    border-radius: 15px; 
+    overflow: hidden;
+    margin-bottom: 25px;
+    position: relative;
+    /* إطار باللون الأصفر لتمييز الصورة، متوافق مع خطوط الـ stat section */
+    border-bottom: 8px solid #ffc300; 
+}
+
+.game-thumb-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* عنوان اللعبة تحت الصورة */
+.game-title-text {
+    font-family: 'BurbankBigRegular-Black', Impact, sans-serif !important; 
+    font-size: 20px; 
+    color: black; 
+    margin-bottom: 20px;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px; 
+}
+
+/* زر "Play Now!" */
+.play-now-btn {
+    /* اللون الأزرق السماوي (#87ceeb) مطابق لزر "Contact" */
+    background-color: #87ceeb; 
+    color: white;
+    border: none;
+    padding: 12px 45px;
+    font-size: 17px;
+    font-weight: 700; 
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    text-transform: uppercase;
+    min-width: 180px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1); 
+}
+
+.play-now-btn:hover {
+    background-color: #5bb2e0; 
+}
+
+
+/* أزرار التنقل (Arrows) */
+.slider-controls {
+    margin-top: 50px;
+}
+
+.slider-controls button {
+    background: none;
+    border: none;
+    font-size: 30px; 
+    margin: 0 15px;
+    cursor: pointer;
+    color: black; 
+    transition: color 0.2s;
+}
+
+.slider-controls button:hover {
+    color: #ffc300; 
+}
+
+/* ================================== 6. قسم الماركات (BRANDS MARKETING SECTION) ================================== */
+
+.marketing-section {
+    /* الخلفية الصفراء الرئيسية */
+    background-color: #ffc300; /* اللون الأصفر الرئيسي للموقع */
+    position: relative;
+    padding: 100px 40px 150px 40px; /* تباعد كبير لإظهار الشكل المائل */
+    color: black;
+    text-align: center;
+    overflow: hidden; /* لإخفاء أي جزء زائد من الخلفية الهندسية */
+    
+    /* تطبيق الميل الهندسي (clip-path) كما في الصورة: الحواف العلوية والسفلية مائلة */
+    /* النقاط: 0% 15% (يسار-أعلى), 100% 0% (يمين-أعلى), 100% 85% (يمين-أسفل), 0% 100% (يسار-أسفل) */
+    clip-path: polygon(0 15%, 100% 0, 100% 85%, 0 100%);
+}
+
+.marketing-container {
+    max-width: 1200px; 
+    margin: 0 auto;
+    position: relative;
+    z-index: 2; /* لضمان ظهور المحتوى فوق خلفية الأشكال الهندسية */
+}
+
+/* ------------------- تأثير الخلفية الهندسية ------------------- */
+/* بما أنه لا يمكن إضافة صور عبر CSS، سنحاول محاكاة التأثير بتدرج خفيف */
+.marketing-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1;
+    /* للحصول على تأثير الخطوط البيضاء الشفافة، يجب استخدام صورة خلفية (مثل SVG/PNG) */
+    /* هنا نستخدم لون أصفر أفتح قليلاً لمحاكاة التأثير إن لم نستخدم صورة */
+    background: radial-gradient(circle at center, rgba(255, 255, 255, 0.1) 1px, transparent 0%);
+    background-size: 50px 50px;
+    opacity: 0.5;
+}
+
+/* العنوان الرئيسي */
+.marketing-heading {
+    font-family: 'BurbankBigRegular-Black', Impact, sans-serif !important; 
+    font-size: 45px; 
+    font-weight: 900; 
+    color: black;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+/* الوصف الصغير */
+.marketing-tagline {
+    font-size: 14px;
+    color: #333;
+    font-weight: 500;
+    margin-bottom: 50px;
+}
+
+/* حاوية شعارات الماركات */
+.brands-logos {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-wrap: wrap; /* للسماح بالشعارات بالنزول لسطر جديد على الشاشات الصغيرة */
+    gap: 30px;
+    margin-bottom: 70px;
+}
+
+.brand-logo {
+    /* جعل الشعارات داكنة (أسود) وشفافة قليلاً كما في الصورة */
+    filter: brightness(0) invert(0); /* يجعل الصورة سوداء */
+    height: 60px; /* حجم ثابت للشعار */
+    width: auto;
+    max-width: 15%; /* للتحكم في عرضها ضمن الـ flex */
+    opacity: 0.9;
+}
+
+/* زر الدعوة للإجراء (Let's Make it happen) */
+.marketing-btn {
+    background-color: black; 
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    font-size: 20px;
+    font-weight: bold;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.3s;
+    text-transform: uppercase;
+    /* ظل أصفر خفيف ليتوافق مع الخلفية */
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+}
+
+.marketing-btn:hover {
+    background-color: #333; 
+    transform: scale(1.05); /* تأثير بسيط للتحريك */
+}
+
+/* ================================== 7. قسم التواصل (CONTACT SECTION) ================================== */
+
+.contact-section {
+    background-color: white; 
+    padding: 100px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden; /* لإخفاء أي جزء زائد من الخلفية الهندسية */
+}
+
+/* خلفية الأشكال الهندسية */
+.contact-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1;
+    /* محاكاة تأثير الخلفية الهندسية البيضاء/اللبنية الشفافة */
+    /* *ملاحظة*: للحصول على الشكل الهندسي المعقد بالظبط، يفضل استخدام صورة خلفية (background-image) */
+    background: repeating-linear-gradient(
+        45deg,
+        rgba(135, 206, 235, 0.1), /* لون أزرق سماوي شفاف */
+        rgba(135, 206, 235, 0.1) 15px,
+        transparent 15px,
+        transparent 30px
+    );
+    opacity: 0.5; 
+    transform: skewY(-5deg); /* لإعطاءها زاوية خفيفة */
+}
+
+.contact-container {
+    max-width: 700px; /* تحديد عرض النموذج في المنتصف */
+    margin: 0 auto;
+    position: relative;
+    z-index: 2; /* لضمان ظهور المحتوى فوق الخلفية الهندسية */
+}
+
+/* عنوان القسم - خط Burbank الأسود الضخم */
+.contact-heading {
+    font-family: 'BurbankBigRegular-Black', Impact, sans-serif !important; 
+    font-size: 55px; 
+    font-weight: 900; 
+    color: black;
+    margin-bottom: 70px;
+    text-align: center;
+}
+
+.contact-form {
+    text-align: left;
+    margin-bottom: 50px;
+}
+
+.form-group {
+    margin-bottom: 30px;
+}
+
+/* تنسيق التسميات الرئيسية (Name, Email, Message) */
+.form-label-main {
+    display: block;
+    font-size: 18px;
+    font-weight: 700;
+    color: black;
+    margin-bottom: 10px;
+}
+
+.required {
+    font-weight: 400;
+    color: #555;
+    font-size: 14px;
+}
+
+/* تنسيق حقل الاسم (الذي يقسم إلى حقلين) */
+.form-group-name {
+    margin-bottom: 30px;
+}
+.name-inputs {
+    display: flex;
+    gap: 20px;
+}
+.input-col {
+    flex: 1;
+}
+
+/* تنسيق حقول الإدخال */
+.form-input {
+    width: 100%;
+    padding: 12px 15px;
+    background-color: #f5f5f5; /* لون خلفية خفيف للحقول */
+    border: 1px solid #e0e0e0;
+    border-radius: 5px;
+    box-sizing: border-box;
+    font-size: 16px;
+    color: black;
+    margin-top: 5px; /* لإضافة مسافة تحت التسميات الفرعية */
+    
+    /* إزالة الحدود عند التركيز */
+    outline: none;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+/* تأثير عند التركيز */
+.form-input:focus {
+    border-color: #ffc300; /* حدود صفراء عند التركيز */
+    box-shadow: 0 0 5px rgba(255, 195, 0, 0.5);
+}
+
+/* تنسيق حقل الرسالة */
+.form-textarea {
+    resize: vertical;
+    min-height: 150px;
+}
+
+/* تسميات الحقول الفرعية (First Name, Last Name) */
+.form-label-sub {
+    display: block;
+    font-size: 14px;
+    color: #777;
+    margin-top: 5px;
+}
+
+/* زر الإرسال الأسود */
+.send-btn {
+    background-color: black; 
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    text-transform: uppercase;
+    margin-top: 30px;
+    display: block; /* ليأخذ سطر كامل */
+    margin-left: auto; /* محاذاة لليمين */
+}
+
+/* رابط الديسكورد في الأسفل */
+.discord-info {
+    font-size: 14px;
+    color: #555;
+    margin-top: 50px;
+}
+
+.discord-info a {
+    color: black;
+    text-decoration: none;
+    font-weight: bold;
+    border-bottom: 1px solid black;
+}
+
+/* ================================== 8. قسم الفوتر (FOOTER SECTION) ================================== */
+
+.main-footer {
+    /* تطبيق الخلفية الزرقاء */
+    background-color: #87ceeb; /* لون أزرق سماوي فاتح */
+    position: relative;
+    padding: 50px 40px 20px 40px; 
+    color: black;
+    text-align: center;
+    overflow: hidden;
+
+    /* تطبيق الميل الهندسي (clip-path) كما في الصورة: الحافة العلوية مائلة */
+    /* النقاط: 0% 15% (يسار-أعلى), 100% 0% (يمين-أعلى), 100% 100% (يمين-أسفل), 0% 100% (يسار-أسفل) */
+    clip-path: polygon(0 15%, 100% 0, 100% 100%, 0 100%);
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap; /* للسماح للعناصر بالنزول لسطر جديد */
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 20px; /* للتباعد عن حقوق النشر */
+}
+
+/* ------------------- تنسيق الروابط والشعار وأيقونات السوشيال (السطر العلوي) ------------------- */
+
+.footer-links {
+    flex: 1;
+    text-align: left;
+    white-space: nowrap; /* منع الروابط من النزول لسطر جديد */
+    min-width: 300px;
+}
+
+.footer-links a {
+    color: black;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    transition: color 0.3s;
+    border-bottom: 1px solid transparent; /* لجعل الخط يظهر عند التحويم فقط */
+}
+
+.footer-links a:hover {
+    color: #333;
+    border-bottom: 1px solid black;
+}
+
+.footer-logo-container {
+    flex-basis: 100px; /* لضمان عرض ثابت للشعار في المنتصف */
+    display: flex;
+    justify-content: center;
+}
+
+.footer-logo {
+    /* الشعار في الفوتر بدون خلفية سوداء (فقط نص GG الأصفر على الخلفية الزرقاء) */
+    background-color: transparent; 
+    color: #ffc300; /* اللون الأصفر */
+    width: 80px; 
+    height: 80px; 
+    font-size: 40px; 
+}
+
+.footer-social {
+    flex: 1;
+    text-align: right;
+    min-width: 250px;
+}
+
+.follow-text {
+    font-size: 14px;
+    font-weight: 700;
+    margin: 0 0 10px 0;
+}
+
+.footer-social-icons {
+    display: flex;
+    justify-content: flex-end; /* محاذاة لليمين */
+    gap: 8px;
+}
+
+/* تنسيق المربعات السوداء لأيقونات السوشيال */
+.social-box {
+    background-color: black;
+    color: white;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 3px;
+    font-size: 14px;
+    transition: background-color 0.3s;
+}
+
+.social-box:hover {
+    background-color: #ffc300; /* تتحول للأصفر عند التحويم */
+}
+
+/* ------------------- حقوق النشر (السطر السفلي) ------------------- */
+.copyright-text {
+    width: 100%;
+    text-align: center;
+    font-size: 11px;
+    color: #333;
+    margin-top: 30px;
+}
