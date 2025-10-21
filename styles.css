@@ -837,4 +837,152 @@ body {
     font-size: 11px;
     color: #333;
     margin-top: 30px;
+
+}
+
+/* ================================== 6. الاستجابة والتوافق مع الشاشات (MEDIA QUERIES) ================================== */
+
+/* ------------------ (Mobile & Tablet) - تغيير التخطيط الرئيسي تحت عرض 768 بكسل ------------------ */
+@media (max-width: 768px) {
+    /* تعديل الهوامش العامة لكل الأقسام لتكون أكثر ملاءمة للشاشات الصغيرة */
+    .navbar {
+        /* تصغير الهوامش الأفقية في شريط التنقل */
+        padding: 10px 20px;
+        /* تغيير اتجاه المحتويات لضمان ترتيب أفضل على شاشات التابلت */
+        flex-direction: column; 
+        align-items: flex-start;
+    }
+
+    /* إخفاء زر "Contact" على الموبايل لتوفير المساحة */
+    .contact-btn {
+        display: none;
+    }
+
+    /* إعادة ترتيب الروابط وأيقونات السوشيال لتظهر بشكل أفقي */
+    .nav-links-and-socials {
+        flex-direction: row;
+        justify-content: space-between;
+        width: 100%; /* استخدام العرض الكامل */
+        margin-top: 10px;
+    }
+
+    .nav-links {
+        gap: 15px; /* تقليل المسافة بين الروابط */
+    }
+    
+    .social-icons {
+        margin-left: 0;
+        gap: 10px; /* تقليل المسافة بين أيقونات السوشيال */
+    }
+
+    /* قسم البطل (Hero Section) - تغيير الترتيب والهوامش */
+    .hero-section {
+        flex-direction: column; /* جعل المحتوى النصي والفيديو يتراص عمودياً */
+        padding: 40px 20px; /* تقليل الهوامش الداخلية */
+        gap: 30px;
+    }
+
+    /* جعل محتوى النص والفيديو يأخذ العرض الكامل */
+    .text-content, .video-content {
+        max-width: 100%;
+    }
+
+    /* تصغير حجم الخط الرئيسي ليتناسب مع شاشة الموبايل */
+    .main-heading {
+        font-size: 40px; 
+        margin-bottom: 30px;
+    }
+    
+    /* تصغير حجم خط الوصف */
+    .description {
+        font-size: 16px;
+    }
+    
+    /* قسم الإحصائيات (Stats Section) */
+    .stats-section {
+        padding: 60px 20px 100px 20px; /* تعديل الهوامش */
+    }
+
+    /* جعل شبكة الإحصائيات تتراص عمودياً */
+    .stats-grid {
+        flex-direction: column; 
+        gap: 50px; /* زيادة المسافة بين العناصر العمودية */
+    }
+    
+    /* جعل كل عنصر يأخذ العرض الكامل */
+    .stat-item {
+        flex-basis: 100%; 
+    }
+
+    /* تصغير حجم أرقام الإحصائيات */
+    .stat-number {
+        font-size: 60px;
+    }
+    
+    .stat-unit-yellow {
+        font-size: 40px;
+    }
+    
+    /* قسم الألعاب (Games Section) */
+    .games-section, .carousel-games-section {
+        padding: 40px 20px;
+    }
+
+    .games-heading, .carousel-heading, .stats-heading {
+        font-size: 35px; /* تصغير حجم العنوان في كل الأقسام */
+        margin-bottom: 30px;
+    }
+    
+    /* شبكة الألعاب: ستتكيف تلقائياً بسبب استخدام `minmax(250px, 1fr)`، ولكن يمكن ضمان عمود واحد إذا لزم الأمر */
+    .games-grid {
+        /* للحفاظ على مظهر جيد، قد تظهر عمودين على التابلت، وهو أمر جيد. إذا أردت عموداً واحداً فقط على الموبايل، استخدم: */
+        /* grid-template-columns: 1fr; */
+    }
+
+    /* قسم الفوتر (FOOTER) */
+    .footer-container {
+        flex-direction: column; /* ترتيب عناصر الفوتر عمودياً */
+        text-align: center;
+        gap: 20px;
+    }
+
+    .footer-links, .footer-logo-container, .footer-social {
+        width: 100%;
+        text-align: center; /* محاذاة كل العناصر في المنتصف */
+    }
+
+    .footer-social-icons {
+        justify-content: center; /* توسيط أيقونات السوشيال */
+    }
+}
+
+/* ------------------ (Mobile Portrait) - تعديلات إضافية تحت عرض 480 بكسل ------------------ */
+@media (max-width: 480px) {
+    /* تصغير الهوامش أكثر لشاشات الهواتف الصغيرة */
+    .navbar, .hero-section, .stats-section, .games-section, .carousel-games-section {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    /* تصغير حجم العنوان الرئيسي أكثر */
+    .main-heading {
+        font-size: 32px;
+    }
+    
+    /* تقسيم الروابط في شريط التنقل إذا كانت ضيقة جداً */
+    .nav-links-and-socials {
+        flex-direction: column; 
+        align-items: center; 
+    }
+    
+    .nav-links {
+        justify-content: center;
+        flex-wrap: wrap; /* السماح للروابط بالنزول لسطر جديد */
+        margin-bottom: 10px;
+    }
+    
+    /* التأكد من أن شبكة الألعاب تصبح عموداً واحداً على أصغر الشاشات */
+    .games-grid {
+        grid-template-columns: 1fr;
+    }
 }
